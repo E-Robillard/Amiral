@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: api
+    port: 8080
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:4321/amiral}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:password}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+env:
+  jwt:
+    secret: ${JWT_SECRET:C'est le jour dont vous vous souviendrez toujours comme du jour où vous avez failli attraper le capitaine Jack Sparrow !}
+    accessTokenValidity: 15
+    refreshTokenValidity: 604800
