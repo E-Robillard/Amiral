@@ -1,7 +1,9 @@
+server:
+  port: 8080
+
 spring:
   application:
     name: api
-    port: 8080
 
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:4321/amiral}
@@ -20,5 +22,5 @@ spring:
 env:
   jwt:
     secret: ${JWT_SECRET:C'est le jour dont vous vous souviendrez toujours comme du jour où vous avez failli attraper le capitaine Jack Sparrow !}
-    accessTokenValidity: 15
+    accessTokenValidity: 900
     refreshTokenValidity: 604800

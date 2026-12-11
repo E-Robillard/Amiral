@@ -1,44 +1,37 @@
 package be.erobillard.amiral.dl.entities;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.time.LocalDate;
 import java.util.Collection;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 @Entity @Table(name = "users")
 @NoArgsConstructor @AllArgsConstructor
-public class User implements UserDetails {
+@EqualsAndHashCode(callSuper = false) @ToString
+public class User extends BaseEntity implements UserDetails {
 
     @Getter
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long id;
+    private Long id;
 
     @Getter @Setter
     @Column(unique = true, nullable = false)
-    String email;
+    private String email;
 
     @Getter @Setter
     @Column(nullable = false)
-    String password;
+    private String password;
 
     @Getter @Setter
     @Column(nullable = false)
-    String firstname;
+    private String firstname;
 
     @Getter @Setter
-    LocalDate birthdate;
-
-    @ManyToMany(fetch = FetchType.LAZY)
-    Set<Space> spaces = new HashSet<>();
+    private LocalDate birthdate;
 
     @Getter @Setter
     @Column(nullable = false)
@@ -61,15 +54,4 @@ public class User implements UserDetails {
         return List.of();
     }
 
-    public Set<Space> getSpaces() {
-        return new HashSet<>(spaces);
-    }
-
-    public void addSpace(Space space) {
-        this.spaces.add(space);
-    }
-
-    public void leaveSpace(Space space) {
-        this.spaces.remove(space);
-    }
 }

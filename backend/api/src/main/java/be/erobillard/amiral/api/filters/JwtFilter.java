@@ -1,9 +1,9 @@
 package be.erobillard.amiral.api.filters;
 
+import be.erobillard.amiral.bll.models.auth.results.AuthenticatedUser;
 import be.erobillard.amiral.bll.models.auth.results.TokenContext;
 import be.erobillard.amiral.bll.services.UserService;
 import be.erobillard.amiral.bll.utils.JwtUtils;
-import be.erobillard.amiral.dl.entities.User;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -37,7 +37,7 @@ public class JwtFilter extends OncePerRequestFilter {
                 String token = authorizationHeader.substring(7);
 
                 TokenContext context = jwtUtils.getContext(token);
-                User user = userService.getUserFromContext(context);
+                AuthenticatedUser user = userService.getUserFromContext(context);
 
                 UsernamePasswordAuthenticationToken upt = new UsernamePasswordAuthenticationToken(
                         user,
