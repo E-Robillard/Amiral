@@ -1,15 +1,18 @@
 package be.erobillard.amiral.bll.services;
 
-import be.erobillard.amiral.bll.models.auth.results.AuthResult;
+import be.erobillard.amiral.bll.models.auth.results.AuthenticatedUser;
 import be.erobillard.amiral.bll.models.auth.results.TokenContext;
-import be.erobillard.amiral.dl.entities.User;
+import be.erobillard.amiral.bll.models.space.results.SpaceItemResult;
+import be.erobillard.amiral.bll.models.user.results.InvitationResult;
 
-import java.time.LocalDate;
+import java.util.List;
+import java.util.Map;
 
 public interface UserService {
-    AuthResult login(String login, String password);
 
-    User getUserFromContext(TokenContext context);
+    AuthenticatedUser getUserFromContext(TokenContext context);
 
-    AuthResult register(String email, String password, String firstname, LocalDate birth);
+    Map<SpaceItemResult, List<String>> getPermissionForUser(Long userId);
+    List<InvitationResult> getReceivedInvitation(Long userId);
+
 }

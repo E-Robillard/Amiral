@@ -1,6 +1,6 @@
 package be.erobillard.amiral.dl.enums;
 
-public enum Permissions {
+public enum Permission {
 
     CALENDAR_VIEW,
     CALENDAR_MODIFY,
