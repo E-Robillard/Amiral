@@ -1,0 +1,21 @@
+@reference "../../../styles.css";
+
+aside {
+    display: none;
+
+    @variant lg {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 2rem;
+        padding: 2rem;
+
+        background: var(--bg-primary);
+        color: #FFF;
+    }
+}
+
+main {
+    padding: 2rem;
+}

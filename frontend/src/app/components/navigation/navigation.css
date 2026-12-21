@@ -1,0 +1,64 @@
+@reference "../../../styles.css";
+
+:host {
+    display: block;
+    width: 100%;
+
+    @variant lg {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        position: sticky;
+
+        border-right: #D0E0E1;
+        background: var(--bg-nav);
+    }
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    font-size: 1.2rem;
+
+    a {
+        display: flex;
+        gap: .5rem;
+        justify-content: flex-start;
+        align-self: center;
+
+        img {
+            width: 32px;
+        }
+    }
+
+    @variant lg {
+        width: 100%;
+
+        button {
+            display: none;
+        }
+    }
+}
+
+nav {
+    display: none;
+    flex-direction: column;
+    gap: .5rem;
+    justify-content: flex-start;
+    align-items: flex-start;
+
+    &.open {
+        display: flex;
+    }
+
+    @variant lg {
+        display: flex;
+    }
+}
+
+svg {
+    width: 32px;
+    height: 32px;
+}

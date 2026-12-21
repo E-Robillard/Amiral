@@ -1,0 +1,16 @@
+<label [for]="field().name">{{ label() }}</label>
+<div class="input">
+  @if (icon(); as icon) {
+    <svg [lucideIcon]="icon" aria-hidden="true"></svg>
+  }
+  <input type="date" [id]="field()().keyInParent()"
+        [placeholder]="placeholder() ?? ''"
+        [formField]="field()"
+        [attr.min]="min()" [attr.max]="max()"/>
+</div>
+@if (complement()) {
+  <div>{{ complement() }}</div>
+}
+@for (error of errors(); track error) {
+  <div class="error">{{ error }}</div>
+}

@@ -1,0 +1,108 @@
+<aside>
+<header>
+    <img src="/favicon.svg"/>
+    Amiral
+</header>
+
+<div>
+    <h1>Tous vos foyers, réunis en un seul endroit.</h1>
+    <ul>
+        <li>
+            <strong>Plusieurs foyers. </strong>
+            Passez d’un espace à l’autre en un geste.
+        </li>
+        <li>
+            <strong>Tâches, repas et frigo </strong>
+            partagés avec la famille ou les collocs.
+        </li>
+        <li>
+            <strong>Moins de charge mentale. </strong>
+            Tout est partagé, personne ne porte tout seul.
+        </li>
+    </ul>
+</div>
+
+<footer>© Amiral · Made for families</footer>
+</aside>
+
+<div>
+    <header>
+        <app-horizontal-slider 
+            [(selected)]="sliderValue"
+            [options]="sliderOptions"
+        />
+
+        <h2>
+            {{
+                sliderValue().value == 'SIGNIN' 
+                ? 'Bon retour' 
+                : 'Bienvenue'
+            }}
+        </h2>
+    </header>
+
+    @if(sliderValue().value == 'SIGNIN'){
+        <form (submit)="login($event)">
+            <app-text-input 
+                label="Email" 
+                type="email" 
+                [icon]="icons.mail"
+                autocomplete="email"
+                placeholder="lea@example.com"
+                [field]="loginForm.email" />
+
+            <app-text-input 
+                label="Password"
+                type="password"
+                [icon]="icons.lock"
+                autocomplete="current-password"
+                [field]="loginForm.password"/>
+                
+            <button type="submit" [disabled]="loginForm().invalid()">
+                Je me connecte
+            </button>
+        </form>
+    } @else {
+        <form (submit)="register($event)">
+            <app-text-input 
+                label="Email"
+                type="email"
+                [icon]="icons.mail"
+                autocomplete="email"
+                placeholder="lea@example.com"
+                [field]="registerForm.email"
+                complement="Il sera utilisé pour vous connecter et pour vous inviter mais ne sera pas affiché." />
+
+            <app-text-input
+                label="Prénom"
+                type="text"
+                [icon]="icons.user"
+                placeholder="Léa"
+                [field]="registerForm.firstname"
+                complement="Il sera affiché pour tous les membres de votre foyer." />
+
+            <app-text-input
+                label="Mot de passe"
+                type="password"
+                [icon]="icons.lock"
+                autocomplete="current-password"
+                [field]="registerForm.password"/>
+
+            <app-text-input 
+                label="Confirmation"
+                type="password"
+                [icon]="icons.lock"
+                [field]="registerForm.confirm"/>
+
+            <app-date-input
+                label="Anniversaire"
+                [icon]="icons.calendar"
+                [field]="registerForm.birthdate"
+                [max]="today" />
+                
+            <button type="submit" [disabled]="registerForm().invalid()">
+                Je crée mon compte
+            </button>
+        </form>
+    }
+</div>

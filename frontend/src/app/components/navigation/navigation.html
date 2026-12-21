@@ -1,0 +1,26 @@
+<header>
+<a routerLink="/" (click)="close()">
+    <img src="/favicon.svg"/>
+    <b>Amiral</b>
+</a>
+
+<button
+    [attr.aria-expanded]="open()"
+    aria-controls="main-nav"
+    aria-label="Menu"
+    (click)="toggle()"
+>
+    @if (open()) {
+        <svg lucideX aria-hidden="true"></svg>
+    } @else {
+        <svg lucideMenu aria-hidden="true"></svg>
+    }
+</button>
+</header>
+
+<aside>
+    <nav [className]="open() ? 'open' : ''" aria-label="Navigation principale">
+        <a routerLink="/dashboard" routerLinkActive="is-active" (click)="close()">Dashboard</a>
+        <a routerLink="/settings"  routerLinkActive="is-active" (click)="close()">Réglages</a>
+    </nav>
+</aside>

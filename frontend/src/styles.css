@@ -1,3 +1,33 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+
+body {
+    --bg: #F3F7F6;
+    --bg-primary: #1F7A8C;
+    --bg-nav: #E6EFEF;
+    --bg-card: #ffffff;
+    --bg-field: #F1F6F7;
+    --bg-primary-hover: #186473;
+    --text: #12313A;
+    --text-muted: #6B8189;
+    --border: #D5E2E5;
+    --danger: #DC2626;
+
+    min-height: 100vh;
+    background: var(--bg);
+    font-size: 16px;
+}
+
+@theme {
+    --color-page: var(--bg);
+    --color-nav: var(--bg-nav);
+    --color-card: var(--bg-card);
+    --color-field: var(--bg-field);
+    --color-primary: var(--bg-primary);
+    --color-primary-hover: var(--bg-primary-hover);
+    --color-ink: var(--text);
+    --color-muted: var(--text-muted);
+    --color-line: var(--border);
+    --color-danger: var(--danger);
+}
