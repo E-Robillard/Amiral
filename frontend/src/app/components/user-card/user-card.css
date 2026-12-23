@@ -1,0 +1,59 @@
+@reference "../../../styles.css";
+
+:host {
+    width: 100%;
+    display: flex;
+    gap: 1rem;
+    position: relative;
+
+    > :first-child {
+        display: flex;
+        flex-direction: column;
+        align-content: start;
+        gap: .25rem;
+        padding: 2rem 1rem 1rem;
+        flex-grow: 1;
+
+        b {
+            @apply text-ink;
+        }
+
+        span {
+            @apply text-muted;
+        }
+    }
+
+    #settings {
+        @apply flex flex-col gap-1 p-4 rounded-2xl bg-page;
+        position: absolute;
+        height: fit-content;
+        bottom: 100%;
+        right: 0;
+        width: 80%;
+        align-content: stretch;
+
+        button {
+            @apply p-1 rounded-xl bg-primary;
+            background-color: var(--danger);
+            color: #FFF;
+        }
+    }
+
+    >button {
+        @apply rounded-full transition-colors hover:bg-field;
+        height: fit-content;
+        padding: 1rem;
+        aspect-ratio: 1;
+        justify-items: center;
+        text-align: center;
+        align-self: center;
+
+        &:focus-visible {
+            @apply outline-2 outline-primary;
+        }
+    }
+
+    small {
+        @apply text-muted text-sm;
+    }
+}

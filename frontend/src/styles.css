@@ -2,6 +2,10 @@
 
 @import 'tailwindcss';
 
+* {
+    box-sizing: border-box;
+}
+
 body {
     --bg: #F3F7F6;
     --bg-primary: #1F7A8C;
@@ -13,6 +17,7 @@ body {
     --text-muted: #6B8189;
     --border: #D5E2E5;
     --danger: #DC2626;
+    --font-display: "Fraunces", serif;
 
     min-height: 100vh;
     background: var(--bg);
@@ -30,4 +35,5 @@ body {
     --color-muted: var(--text-muted);
     --color-line: var(--border);
     --color-danger: var(--danger);
+    --font-display: var(--font-display);
 }

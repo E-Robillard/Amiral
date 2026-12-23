@@ -1,0 +1,14 @@
+<label [for]="field()().keyInParent()">{{ label() }}</label>
+<div class="input">
+  @if (icon(); as icon) {
+    <svg [lucideIcon]="icon" aria-hidden="true"></svg>
+  }
+  <input type="number" [id]="field()().keyInParent()"
+         [formField]="field()"/>
+</div>
+@if (complement()) {
+  <small>{{ complement() }}</small>
+}
+@for (error of errors(); track error) {
+  <div class="error">{{ error }}</div>
+}

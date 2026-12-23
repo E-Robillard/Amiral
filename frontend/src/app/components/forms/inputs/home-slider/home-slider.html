@@ -1,0 +1,25 @@
+<button type="button" aria-controls="homes" [attr.aria-expanded]="open()"
+        (click)="open.update(v => !v)">
+  <span><svg lucideHouse aria-hidden="true"></svg></span>
+  <p>
+    <small>Foyer actuel</small>
+    <strong>{{ me.spaces().find((s) => s.id == me.selectedId())?.name ?? 'Aucun foyer sélectionné' }}</strong>
+  </p>
+  <svg lucideChevronDown aria-hidden="true"></svg>
+</button>
+
+@if (open()) {
+  <ul id="homes">
+    @for (space of me.spaces(); track space.id) {
+        <li>
+            <button type="button" (click)="choose(space.id)"
+                    [attr.aria-current]="space.id === me.selectedId()">
+            {{ space.name }}
+            <svg lucideCheck aria-hidden="true"></svg>
+            </button>
+        </li>
+    }
+    <hr/>
+    <li><a routerLink="/new-home">Ajouter un foyer</a></li>
+  </ul>
+}

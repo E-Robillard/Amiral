@@ -2,11 +2,13 @@ import { Component, inject, signal } from '@angular/core';
 import { HorizontalSlider, SliderOption } from '../../components/forms/inputs/horizontal-slider/horizontal-slider';
 import { TextInput } from '../../components/forms/inputs/text-input/text-input';
 import { LucideCalendar, LucideLock, LucideMail, LucideUser } from '@lucide/angular';
-import { LoginPayload, LoginResponse, RegisterPayload } from '../../models/auth/LoginPayload';
+import { LoginPayload, LoginResponse, RegisterPayload } from '../../models/Auth';
 import { email, form, required } from '@angular/forms/signals';
 import { AuthService } from '../../services/auth-service';
 import { DateInput } from '../../components/forms/inputs/date-input/date-input';
 import { toIsoDate } from '../../utils/date';
+import { Router } from '@angular/router';
+import { SpaceService } from '../../services/space-service';
 
 type RegisterPayloadWithConfirm = RegisterPayload & {confirm: string};
 
@@ -18,6 +20,8 @@ type RegisterPayloadWithConfirm = RegisterPayload & {confirm: string};
 })
 export class Signin {
   private readonly authService: AuthService = inject(AuthService);
+  private readonly spaceService: SpaceService = inject(SpaceService);
+  private readonly router: Router = inject(Router);
 
   sliderOptions: SliderOption[] = [
     { value: 'SIGNIN', label: 'Se connecter' },
@@ -45,7 +49,8 @@ export class Signin {
     e.preventDefault();
     this.authService.login(this.loginPayload())
       .subscribe((loginResponse: LoginResponse) => {
-        console.log(loginResponse);
+        this.spaceService.me().subscribe();
+        this.router.navigateByUrl("/dashboard");
       });
   }
 
@@ -70,7 +75,7 @@ export class Signin {
     e.preventDefault();
     this.authService.register(this.registerPayload())
       .subscribe((loginResponse: LoginResponse) => {
-        console.log(loginResponse);
+        this.router.navigateByUrl("/dashboard")
       });
   }
 }

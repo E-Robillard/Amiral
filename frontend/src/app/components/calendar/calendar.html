@@ -1,0 +1,81 @@
+<header>
+  <div>
+    <h1>Planning</h1>
+    <p>Activités et rendez-vous</p>
+  </div>
+  <button type="button" (click)="open()">+ Événement</button>
+</header>
+
+<ul>
+  @for (day of data(); track day[0]) {
+    @let date = day[0];
+
+    <li>
+      <h2><time [attr.datetime]="date">{{ date | date:'EEEE d MMMM':'':'fr' }}</time></h2>
+
+      <ul>
+        @for (event of day[1]; track event.serieId + event.fromDate) {
+          <li><app-calendar-event-card [event]="event" [day]="toIso(date)" /></li>
+        }
+      </ul>
+    </li>
+  } @empty {
+    @if (!loading()) { <p>Aucun événement à venir.</p> }
+  }
+</ul>
+
+<app-dialog #dlg title="Nouvel événement" (closed)="reset()">
+  <form novalidate (submit)="save($event)">
+    <app-text-input 
+        label="Nom"
+        type="text"
+        [icon]="icons.tag"
+        placeholder="Evènement"
+        [field]="newEventForm.name" />
+    
+
+    <div>
+        <app-date-input
+            label="Date de début"
+            [icon]="icons.calendar"
+            [field]="newEventForm.fromDate"/>
+        <app-time-input
+            label="Heure de début"
+            [icon]="icons.time"
+            [field]="newEventForm.fromTime"/>
+        <label>
+            <input type="checkbox" [checked]="newEventForm.fromTime().value() === null" (change)="setAllDay($event)" />
+            <span>Toute la journée</span>
+        </label>
+    </div>
+
+    <div>
+        <app-date-input
+            label="Date de fin"
+            [icon]="icons.calendar"
+            [field]="newEventForm.toDate"/>
+        <app-time-input
+            label="Heure de fin"
+            [icon]="icons.time"
+            [field]="newEventForm.toTime"/>
+        <label>
+            <input type="checkbox" [checked]="newEventForm.toTime().value() === null" (change)="setNoEnd($event)" />
+            <span>Pas de fin</span>
+        </label>
+    </div>
+
+    <div>
+        <app-select label="Répétition" nullable placeholder="Une seule fois"
+            [options]="repeats"
+            [icon]="icons.interval" [field]="newEventForm.unit" />
+        @if (newEventForm.unit().value()) {
+            <app-numeric-input
+                label="..."
+                [icon]="icons.interval"
+                [field]="newEventForm.interval"/>
+        }
+    </div>
+
+    <button type="submit">Créer</button>
+  </form>
+</app-dialog>

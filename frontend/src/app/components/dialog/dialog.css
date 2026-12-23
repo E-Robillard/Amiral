@@ -1,0 +1,33 @@
+@reference "../../../styles.css";
+
+dialog {
+    @apply m-auto flex w-[calc(100%-2rem)] max-w-md flex-col gap-4 rounded-3xl bg-card p-6 text-ink shadow-lg;
+
+    &:not([open]) {
+        @apply hidden;
+    }
+
+    &::backdrop {
+        @apply bg-ink/40;
+    }
+
+    header {
+        @apply flex items-center justify-between;
+
+        h2 {
+            @apply font-display text-xl font-bold;
+        }
+
+        button {
+            @apply grid size-8 place-items-center rounded-lg text-muted transition-colors hover:text-ink;
+
+            &:focus-visible {
+                @apply outline-2 outline-primary;
+            }
+
+            svg {
+                @apply size-5;
+            }
+        }
+    }
+}

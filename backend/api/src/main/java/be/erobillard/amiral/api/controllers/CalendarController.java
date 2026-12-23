@@ -41,7 +41,7 @@ public class CalendarController {
 
     @PreAuthorize("isAuthenticated()")
     @PostMapping
-    public ResponseEntity<?> view(
+    public ResponseEntity<Void> create(
             @PathVariable Long spaceId,
             @RequestBody CreateEventRequest request,
             BindingResult errors,

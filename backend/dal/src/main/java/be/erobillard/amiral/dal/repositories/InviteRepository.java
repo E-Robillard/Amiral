@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
@@ -22,7 +22,7 @@ public interface InviteRepository extends JpaRepository<MemberInvitation, Long> 
     List<MemberInvitation> findAllByTargetIdAndStatusAndNotExpired(
         @Param("userId") Long userId,
         @Param("status") InvitationStatus status,
-        @Param("now") LocalDateTime now
+        @Param("now") Instant now
     );
 
     @Modifying(clearAutomatically = true)
@@ -31,7 +31,17 @@ public interface InviteRepository extends JpaRepository<MemberInvitation, Long> 
         set i.status = :expired
         where i.status = :pending and i.expiresAt < :now
         """)
-    int markExpired(@Param("pending") InvitationStatus pending, @Param("expired") InvitationStatus expired, @Param("now") LocalDateTime now);
+    int markExpired(@Param("pending") InvitationStatus pending, @Param("expired") InvitationStatus expired, @Param("now") Instant now);
+
+    @Query("""
+        select i from MemberInvitation i
+        where i.source.id = :sourceId and i.status = :pending and i.expiresAt > :now
+    """)
+    List<MemberInvitation> findAllByStatusAndSourceId(
+        @Param("sourceId") Long sourceId,
+        @Param("pending") InvitationStatus pending,
+        @Param("now") Instant now
+    );
 
     @Query("""
         select case when count(i) >= 1 then true else false end
@@ -41,7 +51,7 @@ public interface InviteRepository extends JpaRepository<MemberInvitation, Long> 
     boolean reachedMaxPendingCount(
         @Param("sourceId") Long sourceId,
         @Param("pending") InvitationStatus pending,
-        @Param("now") LocalDateTime now
+        @Param("now") Instant now
     );
 
     @Query("""
@@ -53,5 +63,5 @@ public interface InviteRepository extends JpaRepository<MemberInvitation, Long> 
             @Param("spaceId") Long spaceId,
             @Param("email") String email,
             @Param("sourceId") Long sourceId,
-            @Param("now") LocalDateTime now);
+            @Param("now") Instant now);
 }

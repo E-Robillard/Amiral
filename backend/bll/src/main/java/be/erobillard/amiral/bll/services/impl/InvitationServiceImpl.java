@@ -1,6 +1,8 @@
 package be.erobillard.amiral.bll.services.impl;
 
 import be.erobillard.amiral.bll.models.auth.results.AuthenticatedUser;
+import be.erobillard.amiral.bll.models.space.results.SpaceMemberResult;
+import be.erobillard.amiral.bll.models.user.results.InvitationResult;
 import be.erobillard.amiral.bll.services.InvitationService;
 import be.erobillard.amiral.dal.repositories.InviteRepository;
 import be.erobillard.amiral.dal.repositories.MembershipRepository;
@@ -22,7 +24,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -42,7 +44,7 @@ public class InvitationServiceImpl implements InvitationService {
     public void sendInvitation(Long spaceId, String email, AuthenticatedUser connected) {
         if (
                 !membershipRepository.hasPermission(connected.id(), spaceId, Permission.SPACE_MANAGE)
-                || inviteRepository.reachedMaxPendingCount(connected.id(), InvitationStatus.PENDING, LocalDateTime.now())
+                || inviteRepository.reachedMaxPendingCount(connected.id(), InvitationStatus.PENDING, Instant.now())
         )
             throw new RuntimeException("Permission denied.");
 
@@ -51,6 +53,10 @@ public class InvitationServiceImpl implements InvitationService {
         User source = userRepository.findById(connected.id())
                 .orElseThrow(() -> new RuntimeException("User does not exist."));
         Optional<User> target = userRepository.getUserByEmail(email);
+        if (
+            target.isPresent() 
+            && space.getMembers().stream().anyMatch((membership) -> membership.getUser().equals(target.get()))
+        ) throw new RuntimeException("Already member");
 
         String code = generateCode(4);
         MemberInvitation invitation = target
@@ -83,9 +89,9 @@ public class InvitationServiceImpl implements InvitationService {
 
     @Transactional
     @Override
-    public void acceptInvitation(Long spaceId, String email, String code, AuthenticatedUser connected) {
+    public SpaceMemberResult acceptInvitation(Long spaceId, String email, String code, AuthenticatedUser connected) {
         MemberInvitation invite = inviteRepository
-                .findBySpaceIdAndTargetEmailAndSourceId(spaceId, email, connected.id(), LocalDateTime.now())
+                .findBySpaceIdAndTargetEmailAndSourceId(spaceId, email, connected.id(), Instant.now())
                 .orElseThrow(() -> new RuntimeException("No suitable invitation to accept"));
 
         if (!invite.getCode().equals(code)) {
@@ -98,11 +104,22 @@ public class InvitationServiceImpl implements InvitationService {
             Space space = invite.getSpace();
             space.addMember(invite.getTarget(), new HashSet<>());
             invite.setStatus(InvitationStatus.ACCEPTED);
+            return SpaceMemberResult.from(invite.getTarget());
         }
+
+        return null;
+    }
+
+    @Override
+    public List<InvitationResult> getPendingInvite(Long userId) {
+        List<MemberInvitation> invite = inviteRepository
+                .findAllByStatusAndSourceId(userId, InvitationStatus.PENDING, Instant.now());
+        
+        return invite.stream().map(InvitationResult::fromInvitation).toList();
     }
 
     @Override
     public void markOutdated() {
-        inviteRepository.markExpired(InvitationStatus.PENDING, InvitationStatus.EXPIRED, LocalDateTime.now());
+        inviteRepository.markExpired(InvitationStatus.PENDING, InvitationStatus.EXPIRED, Instant.now());
     }
 }

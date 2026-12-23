@@ -1,0 +1,23 @@
+<section>
+    <div>
+        <header>
+            <h2>
+                Nouveau foyer
+            </h2>
+        </header>
+
+        <form (submit)="create($event)">
+            <app-text-input 
+                label="Nom" 
+                type="text" 
+                [icon]="icons.tag"
+                placeholder="Appartement"
+                [field]="createForm.name"
+                complement="Utilisé pour identifier votre foyer (partagé entre ses membres)." />
+                
+            <button type="submit" [disabled]="createForm().invalid()">
+                Valider
+            </button>
+        </form>
+    </div>
+</section>

@@ -1,0 +1,24 @@
+@reference "../../../styles.css";
+/* adapte le chemin avec la règle du dossier compté */
+
+:host {
+    @apply flex items-center gap-4;
+
+    /* Colonne des heures : largeur fixe, les titres restent alignés d'une ligne à l'autre */
+    >time {
+        @apply flex w-14 shrink-0 flex-col tabular-nums;
+
+        strong {
+            @apply text-sm font-medium text-primary;
+        }
+
+        small {
+            @apply text-xs text-muted;
+        }
+    }
+
+    /* La barre est la bordure gauche du titre ; py-1 la rend un peu plus haute que le texte */
+    >h3 {
+        @apply min-w-0 truncate border-l-[3px] border-primary py-1 pl-3 text-base font-bold text-ink;
+    }
+}

@@ -18,9 +18,20 @@
 </button>
 </header>
 
-<aside>
-    <nav [className]="open() ? 'open' : ''" aria-label="Navigation principale">
-        <a routerLink="/dashboard" routerLinkActive="is-active" (click)="close()">Dashboard</a>
-        <a routerLink="/settings"  routerLinkActive="is-active" (click)="close()">Réglages</a>
+<aside [className]="open() ? 'open' : ''">
+    <app-home-slider/>
+
+    <nav aria-label="Navigation principale">
+        <a routerLink="dashboard" routerLinkActive="active" ariaCurrentWhenActive="active" (click)="close()">Dashboard</a>
     </nav>
+
+    @if (spaceService.invite().length > 0) {
+        <ul>
+            @for(invite of spaceService.invite() ; track invite.code) {
+                <li>{{ invite.from.firstname }} <small><{{ invite.from.email }}></small> vous invite à rejoindre {{ invite.space.name }}<br/><b>{{ invite.code }}</b></li>
+            }
+        </ul>
+    }
+
+    <app-user-card/>
 </aside>

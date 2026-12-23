@@ -2,8 +2,10 @@ package be.erobillard.amiral.api.controllers;
 
 import be.erobillard.amiral.api.models.space.requests.CreateSpaceRequest;
 import be.erobillard.amiral.api.models.space.responses.SpaceItemResponse;
+import be.erobillard.amiral.api.models.space.responses.SpaceMemberResponse;
 import be.erobillard.amiral.bll.models.auth.results.AuthenticatedUser;
 import be.erobillard.amiral.bll.models.space.results.SpaceItemResult;
+import be.erobillard.amiral.bll.models.space.results.SpaceMemberResult;
 import be.erobillard.amiral.bll.services.InvitationService;
 import be.erobillard.amiral.bll.services.SpaceService;
 import jakarta.validation.Valid;
@@ -37,13 +39,14 @@ public class SpaceController {
 
     @PreAuthorize("isAuthenticated()")
     @PostMapping()
-    public ResponseEntity<Void> create(
+    public ResponseEntity<SpaceItemResponse> create(
             @Valid @RequestBody CreateSpaceRequest request,
             @AuthenticationPrincipal AuthenticatedUser connected
     ) {
-        spaceService.createSpace(request.name(), connected);
+        SpaceItemResult result = spaceService.createSpace(request.name(), connected);
 
-        return ResponseEntity.ok().build();
+        SpaceItemResponse response = SpaceItemResponse.fromResult(result);
+        return ResponseEntity.ok(response);
     }
 
     @PreAuthorize("isAuthenticated()")
@@ -60,14 +63,16 @@ public class SpaceController {
 
     @PreAuthorize("isAuthenticated()")
     @PostMapping("{spaceId}/invite")
-    public ResponseEntity<List<String>> sendInvitation(
+    public ResponseEntity<SpaceMemberResponse> sendInvitation(
             @PathVariable Long spaceId,
             @RequestParam @Email String email,
             @RequestParam(required = false) String code,
             @AuthenticationPrincipal AuthenticatedUser connected
     ) {
+        
         if (code != null) {
-            invitationService.acceptInvitation(spaceId, email, code, connected);
+            SpaceMemberResult result = invitationService.acceptInvitation(spaceId, email, code, connected);
+            return ResponseEntity.ok(SpaceMemberResponse.fromResult(result));
         } else {
             invitationService.sendInvitation(spaceId, email, connected);
         }

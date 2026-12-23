@@ -13,7 +13,7 @@ public record CreateEventRequest(
         @JsonProperty("private") boolean isPrivate,
         @NotNull LocalDate fromDate,
         @NotNull LocalTime fromTime,
-        @NotNull LocalDate toDate,
+        LocalDate toDate,
         LocalTime toTime,
         RepeatRequest repeat
 ) {

@@ -8,7 +8,7 @@ import java.util.List;
 public interface SpaceService {
     List<SpaceItemResult> getSpaceForUser(Long userId);
 
-    void createSpace(String name, AuthenticatedUser connected);
+    SpaceItemResult createSpace(String name, AuthenticatedUser connected);
     void updateSpace(Long spaceId, String name, AuthenticatedUser connected);
 
     List<String> listPermissionForUser(Long spaceId, Long userId);

@@ -2,17 +2,26 @@ package be.erobillard.amiral.api.models.user.responses;
 
 import be.erobillard.amiral.bll.models.space.results.SpaceItemResult;
 import be.erobillard.amiral.bll.models.user.results.InvitationResult;
+import be.erobillard.amiral.bll.models.auth.results.AuthenticatedUser;
 
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
 public record MenuResponse(
+        String email,
+        String firstname,
         List<SpaceDetails> spaces,
         List<InvitationResponse> invites
 ) {
-    public static MenuResponse fromAccessAndInviteResult(Map<SpaceItemResult, List<String>> access, List<InvitationResult> invite) {
+    public static MenuResponse fromAccessAndInviteResult(
+        AuthenticatedUser user,
+        Map<SpaceItemResult, List<String>> access,
+        List<InvitationResult> invite
+    ) {
         return new MenuResponse(
+                user.email(),
+                user.firstname(),
                 access.keySet().stream().map(space ->
                         SpaceDetails.fromSpaceItemAndAccess(space, access.getOrDefault(space, Collections.emptyList()))
                 ).toList(),

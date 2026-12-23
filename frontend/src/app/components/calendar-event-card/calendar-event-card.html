@@ -1,0 +1,10 @@
+<time [attr.datetime]="event().fromDate">
+  @if (start()) {
+    <strong>{{ start() }}</strong>
+    @if (end()) { <small>{{ end() }}</small> }
+  } @else {
+    <strong>Journée</strong>
+  }
+</time>
+
+<h3>{{ event().name }}</h3>

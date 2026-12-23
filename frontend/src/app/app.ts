@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, Signal, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Navigation } from './components/navigation/navigation';
+import { AuthService } from './services/auth-service';
 
 @Component({
   imports: [RouterOutlet, Navigation],
@@ -10,4 +11,5 @@ import { Navigation } from './components/navigation/navigation';
 })
 export class App {
   protected readonly title = signal('Amiral');
+  readonly connected: Signal<boolean> = inject(AuthService).isAuthenticated;
 }

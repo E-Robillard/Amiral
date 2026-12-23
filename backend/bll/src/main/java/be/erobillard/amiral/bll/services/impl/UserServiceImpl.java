@@ -15,7 +15,7 @@ import be.erobillard.amiral.dl.enums.Permission;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -47,7 +47,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<InvitationResult> getReceivedInvitation(Long userId) {
-        return inviteRepository.findAllByTargetIdAndStatusAndNotExpired(userId, InvitationStatus.PENDING, LocalDateTime.now())
+        return inviteRepository.findAllByTargetIdAndStatusAndNotExpired(userId, InvitationStatus.PENDING, Instant.now())
                 .stream().map(InvitationResult::fromInvitation).toList();
     }
 }

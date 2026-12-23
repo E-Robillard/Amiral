@@ -1,0 +1,15 @@
+<div>
+    <b>{{firstname()}}</b>
+    <span>{{ space_number() + " espace" + (space_number() > 1 ? "s" : "")}}</span>
+</div>
+
+<button type="button" aria-label="Réglages" aria-controls="settings"
+        [attr.aria-expanded]="settingsOpen()" (click)="settingsOpen.update(v => !v)">
+  <svg lucideSettings aria-hidden="true"></svg>
+</button>
+
+@if(settingsOpen()){
+    <div id="settings">
+        <button (click)="logout()">Se déconnecter</button>
+    </div>
+}

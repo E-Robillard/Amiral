@@ -33,13 +33,13 @@ public class SpaceServiceImpl implements SpaceService {
     }
 
     @Override
-    public void createSpace(@NonNull String name, AuthenticatedUser connected) {
+    public SpaceItemResult createSpace(@NonNull String name, AuthenticatedUser connected) {
 
         User creator = userRepository.findById(connected.id()).orElseThrow(() -> new RuntimeException("User does not exist."));
         Space request = new Space(creator, name);
         request.addMember(creator, Arrays.stream(Permission.values()).collect(Collectors.toSet()));
 
-        spaceRepository.save(request);
+        return SpaceItemResult.fromSpace(spaceRepository.save(request));
     }
 
     @Override

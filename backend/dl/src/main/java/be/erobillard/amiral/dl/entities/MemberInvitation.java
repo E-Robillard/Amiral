@@ -4,7 +4,8 @@ import be.erobillard.amiral.dl.enums.InvitationStatus;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 
 @Entity
 @NoArgsConstructor @AllArgsConstructor
@@ -41,7 +42,7 @@ public class MemberInvitation extends BaseEntity {
 
     @Getter
     @Column(nullable = false, updatable = false)
-    private LocalDateTime expiresAt;
+    private Instant expiresAt;
 
     @Getter
     @Column(nullable = false)
@@ -53,7 +54,7 @@ public class MemberInvitation extends BaseEntity {
         this.targetEmail = targetEmail;
         this.space = space;
         this.code = code;
-        this.expiresAt = LocalDateTime.now().plusMinutes(10);
+        this.expiresAt = Instant.now().plus(10, ChronoUnit.MINUTES);
     }
 
     public void incrementAttempts() {

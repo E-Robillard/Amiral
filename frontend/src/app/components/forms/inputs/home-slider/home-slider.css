@@ -1,0 +1,104 @@
+@reference "../../../../../styles.css";
+
+:host {
+    @apply block rounded-2xl bg-card shadow-sm;
+    width: 100%;
+    max-height: 200px;
+    overflow: auto;
+
+    >button {
+        @apply flex w-full items-center gap-3 rounded-2xl p-3 text-left z-10;
+        position: sticky;
+        top: 0;
+
+        &:focus-visible {
+            @apply outline-2 outline-offset-2 outline-primary;
+        }
+
+        >span {
+            @apply grid size-10 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary;
+
+            svg {
+                @apply size-5;
+            }
+        }
+
+        p {
+            @apply flex min-w-0 flex-1 flex-col;
+
+            small {
+                @apply text-[0.65rem] font-semibold uppercase tracking-wider text-muted;
+            }
+
+            strong {
+                @apply truncate text-base font-bold text-ink;
+            }
+        }
+
+        >svg {
+            @apply size-4 shrink-0 text-muted transition-transform z-10;
+        }
+
+        &[aria-expanded="true"] {
+            @apply bg-page;
+
+            >svg {
+                @apply rotate-180;
+            }
+
+            +div {
+                grid-template-rows: 1fr;
+            }
+        }
+    }
+
+    >div {
+        @apply grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none;
+        grid-template-rows: 0fr;
+    }
+
+    ul {
+        @apply flex min-h-0 flex-col gap-1 overflow-hidden px-2;
+
+        li:first-child {
+            @apply mt-1;
+        }
+
+        li:last-child {
+            @apply mb-2;
+            text-align: center;
+        }
+
+        li button {
+            @apply flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-ink transition-colors hover:bg-field;
+
+            &:focus-visible {
+                @apply outline-2 outline-primary;
+            }
+
+            svg {
+                @apply invisible size-4 text-primary;
+            }
+
+            &[aria-current="true"] {
+                @apply font-semibold;
+
+                svg {
+                    @apply visible;
+                }
+            }
+        }
+
+        small {
+            @apply text-muted text-sm;
+        }
+
+        a {
+            text-decoration: underline;
+        }
+
+        hr {
+            @apply text-muted;
+        }
+    }
+}

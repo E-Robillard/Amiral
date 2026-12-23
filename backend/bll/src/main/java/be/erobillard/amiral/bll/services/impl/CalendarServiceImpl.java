@@ -15,6 +15,7 @@ import be.erobillard.amiral.dl.enums.Permission;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -45,7 +46,7 @@ public class CalendarServiceImpl implements CalendarService {
                 results.add(result);
             } else {
                 OccurrenceRange range = RepeatUtils.findOccurrenceRange(result, repeat, from, to);
-                for (long n = range.nMin(); n < range.nMax(); n++) {
+                for (long n = range.nMin(); n <= range.nMax(); n++) {
                     results.add(RepeatUtils.getOccurrence(result, repeat, n));
                 }
             }
@@ -67,8 +68,13 @@ public class CalendarServiceImpl implements CalendarService {
     }
 
     public void validate(CalendarEvent event) {
-        LocalDateTime start = LocalDateTime.of(event.getStartDate(), event.getStartTime() != null ? event.getStartTime() : LocalTime.MIN);
-        LocalDateTime end = LocalDateTime.of(event.getEndDate(), event.getEndTime() != null ? event.getEndTime() : LocalTime.MAX.minusNanos(1));
+        LocalDateTime start = LocalDateTime.of(
+            event.getStartDate(),
+            event.getStartTime() != null ? event.getStartTime() : LocalTime.MIN);
+
+        LocalDateTime end = LocalDateTime.of(
+            event.getEndDate(),
+            event.getEndTime() != null ? event.getEndTime() : LocalTime.MAX.minusNanos(1));
 
         if (end.isBefore(start)) throw new RuntimeException("Invalid start or end");
 

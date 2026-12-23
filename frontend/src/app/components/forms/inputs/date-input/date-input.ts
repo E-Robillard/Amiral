@@ -11,7 +11,7 @@ import { LucideCalendar, LucideDynamicIcon, LucideIcon } from '@lucide/angular';
 export class DateInput {
   readonly value = model('');
   label = input.required<string>();
-  field = input.required<Field<Date, string>>();
+  field = input.required<Field<Date | null, string>>();
   
   readonly min = input<string>();
   readonly max = input<string>();

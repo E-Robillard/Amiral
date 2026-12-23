@@ -1,0 +1,42 @@
+<section>
+    <div>
+        <header>
+            <h2>
+                Inviter des membres
+            </h2>
+        </header>
+
+        @if (pending().length == 0) {
+            <form (submit)="sendInvite($event)">
+                <app-text-input 
+                    label="Email" 
+                    type="email" 
+                    [icon]="icons.mail"
+                    placeholder="lea@example.be"
+                    [field]="inviteForm.email"
+                    complement="Si un compte existe, il recevra une invition." />
+                    
+                <button type="submit" [disabled]="inviteForm().invalid()">
+                    Valider
+                </button>
+            </form>
+        } @else {
+            <ul>
+                <div class="confirm">Un code a été envoyé dans l'application Amiral de {{inviteForm.email().value()}}. Il expirera dans 10 minutes.</div>
+                
+                @for(sent of pending(); track sent.to) {
+                    <li>
+                        <app-invite-accept [invite]="sent" (confirmed)="confirmed($event)"/>
+                    </li>
+                }
+            </ul>
+
+            <h2>Invitations acceptées</h2>
+            <ul>
+                @for(member of members(); track member.firstname) {
+                    <li>{{ member.firstname }}</li>
+                }
+            </ul>
+        }
+    </div>
+</section>

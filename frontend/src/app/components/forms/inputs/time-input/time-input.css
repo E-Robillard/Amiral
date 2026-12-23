@@ -1,0 +1,59 @@
+@reference "../../../../../styles.css";
+
+:host {
+    @apply flex flex-col gap-2;
+}
+
+label {
+    @apply text-sm font-semibold text-ink;
+}
+
+div {
+    @apply relative flex h-12 items-center overflow-clip rounded-xl border border-line bg-field transition-colors;
+
+    &:focus-within {
+        @apply border-primary outline-2 outline-offset-2 outline-primary;
+    }
+
+    &:has(input:disabled) {
+        @apply cursor-not-allowed opacity-60;
+    }
+}
+
+.input svg {
+    @apply pointer-events-none absolute left-4 size-4 text-muted z-10;
+    flex-shrink: 0;
+    flex-grow: 0;
+}
+
+button {
+    @apply absolute left-0 z-10 grid h-full w-11 place-items-center text-muted transition-colors hover:text-ink;
+
+    &:focus-visible {
+        @apply rounded-xl outline-2 outline-primary;
+    }
+}
+
+button svg {
+    @apply size-4 z-10;
+}
+
+input {
+    @apply h-full shrink-0 bg-transparent pl-11 text-sm text-ink outline-none;
+    appearance: none;
+    -moz-appearance: none;
+    width: calc(100% + 3rem);
+
+    &:invalid {
+        @apply text-muted/70;
+    }
+
+    &::-webkit-calendar-picker-indicator {
+        display: none;
+        pointer-events: none;
+    }
+}
+
+small {
+    @apply text-muted text-sm;
+}

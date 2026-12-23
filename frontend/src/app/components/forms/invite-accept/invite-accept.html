@@ -1,0 +1,16 @@
+<form (submit)="confirmInvite($event)">
+    <div>
+        <app-text-input 
+        [label]="'Code de ' + invite().to" 
+        type="text" 
+        [icon]="icons.lock"
+        placeholder="***-***-***-***"
+        [field]="confirmForm.code" />
+    </div>
+    <small>(expire à {{ invite().expires_at | date: 'HH:mm' }})</small>
+    
+    <button type="submit" [disabled]="confirmForm().invalid()">
+        Valider
+    </button>
+    <!-- <button type="cancel">Annuler l'invitation</button> -->
+</form>

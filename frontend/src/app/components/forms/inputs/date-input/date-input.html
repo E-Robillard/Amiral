@@ -1,4 +1,4 @@
-<label [for]="field().name">{{ label() }}</label>
+<label [for]="field()().keyInParent()">{{ label() }}</label>
 <div class="input">
   @if (icon(); as icon) {
     <svg [lucideIcon]="icon" aria-hidden="true"></svg>
@@ -9,7 +9,7 @@
         [attr.min]="min()" [attr.max]="max()"/>
 </div>
 @if (complement()) {
-  <div>{{ complement() }}</div>
+  <small>{{ complement() }}</small>
 }
 @for (error of errors(); track error) {
   <div class="error">{{ error }}</div>

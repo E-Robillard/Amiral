@@ -5,15 +5,24 @@
     display: flex;
     flex-direction: column;
 
+    main {
+        position: relative;
+    }
+
     @variant lg {
         display: grid;
         grid-template-columns: 1fr 3fr;
 
         main {
+            min-height: 100%;
             padding: 2rem 4rem;
 
             >* {
                 max-width: 1000px;
+            }
+
+            &:first-child {
+                grid-column: 1 / -1;
             }
         }
     }

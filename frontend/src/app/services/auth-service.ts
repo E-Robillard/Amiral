@@ -1,8 +1,9 @@
 import { Service, inject, signal, computed } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { LoginPayload, LoginResponse, RegisterPayload } from '../models/auth/LoginPayload';
+import { LoginPayload, LoginResponse, RegisterPayload } from '../models/Auth';
 import { tap } from 'rxjs';
+import { MeResponse } from '../models/Space';
 
 @Service()
 export class AuthService {
@@ -11,7 +12,7 @@ export class AuthService {
 
     readonly firstname = signal<string | null>(null);
     private readonly email = signal<string | null>(null);
-    private readonly token = 
+    readonly token = 
         signal<string | null>(localStorage.getItem('token'));
     readonly isAuthenticated = computed(() => this.token() !== null);
 
@@ -35,6 +36,11 @@ export class AuthService {
                 this.token.set(user.token);
             }),
         );
+    }
+
+    setFromMe(me: MeResponse) {
+        this.email.set(me.email);
+        this.firstname.set(me.firstname);
     }
 
     logout() {

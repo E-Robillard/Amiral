@@ -31,3 +31,7 @@ input {
         @apply cursor-not-allowed opacity-60;
     }
 }
+
+small {
+    @apply text-muted text-sm;
+}
